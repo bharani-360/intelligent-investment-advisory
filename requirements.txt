@@ -1,0 +1,3 @@
+# No dependencies are needed for this project anymore!
+# The AI has completely rewritten the application to run natively using Python's standard library.
+# You can now skip installation and just run: python main.py

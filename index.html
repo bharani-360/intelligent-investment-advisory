@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Investment Advisor</title>
+    <meta name="description" content="Personalized AI-driven investment portfolio recommendation engine.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">▲</div>
+                <h1>IntelliInvest AI</h1>
+            </div>
+            <p class="subtitle">AI-Powered Wealth Engineering & Portfolio Optimization</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Column: Input Form -->
+            <section class="panel input-panel">
+                <h2>Your Profile</h2>
+                <form id="advisor-form">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" required min="18" max="100" placeholder="e.g. 30">
+                    </div>
+                    <div class="form-group">
+                        <label for="income">Annual Income ($)</label>
+                        <input type="number" id="income" required min="0" placeholder="e.g. 80000">
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Initial Investment ($)</label>
+                        <input type="number" id="amount" required min="100" placeholder="e.g. 10000">
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Investment Duration (Years)</label>
+                        <input type="number" id="duration" required min="1" max="50" placeholder="e.g. 10">
+                    </div>
+                    <div class="form-group">
+                        <label for="risk">Risk Tolerance</label>
+                        <select id="risk" required>
+                            <option value="low">Low - Conservative & Stable</option>
+                            <option value="medium" selected>Medium - Balanced Growth</option>
+                            <option value="high">High - Aggressive Growth</option>
+                        </select>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    <h3>Goal Based Planning</h3>
+                    <div class="form-group">
+                        <label for="goal">Financial Goal</label>
+                        <select id="goal" required>
+                            <option value="General Wealth">General Wealth (No specific target)</option>
+                            <option value="Buying a House">Buying a House</option>
+                            <option value="Buying a Car">Buying a Car</option>
+                            <option value="Higher Education">Higher Education</option>
+                            <option value="Retirement">Retirement</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="target-amount-group" style="display:none;">
+                        <label for="target_amount">Target Amount ($)</label>
+                        <input type="number" id="target_amount" min="0" placeholder="e.g. 50000" value="0">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Generate Portfolio <span>→</span></button>
+                </form>
+            </section>
+
+            <!-- Right Column: Dashboard -->
+            <section class="panel dashboard-panel" id="dashboard" style="display: none;">
+                <div class="dashboard-header">
+                    <h2>Your Intelligence Dashboard</h2>
+                    <div class="risk-badge" id="risk-badge">Medium Risk</div>
+                </div>
+
+                <!-- Explanation AI -->
+                <div class="glass-card ai-explanation">
+                    <h3><span class="icon">✨</span> Explainable AI Insights</h3>
+                    <p id="ai-text">Loading insights...</p>
+                </div>
+
+                <div class="charts-container">
+                    <div class="glass-card chart-card">
+                        <h3>Target Allocation</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="allocationChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card chart-card">
+                        <h3>Performance Projection</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="projectionChart"></canvas>
+                        </div>
+                        <div class="metrics-row">
+                            <div class="metric">
+                                <span class="label">1Y Est.</span>
+                                <span class="value" id="val-1y">$0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">5Y Est.</span>
+                                <span class="value" id="val-5y">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goal Recommendation -->
+                <div class="glass-card goal-card">
+                    <h3>Target Goal Plan</h3>
+                    <p id="goal-suggestion-text">Select a specific goal to see monthly investment recommendations.</p>
+                </div>
+
+                <!-- Recommended Assets -->
+                <div class="assets-container glass-card">
+                    <h3>Recommended Asset Mix</h3>
+                    <div id="assets-list" class="assets-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+                
+                <p class="disclaimer">
+                    <strong>Disclaimer:</strong> This application is for educational and demonstrative purposes only and does not constitute financial advice. Historical performance does not guarantee future results. Investments carry risk, including the loss of principal.
+                </p>
+            </section>
+        </main>
+        
+        <!-- Chatbot Interface -->
+        <div class="chatbot-container">
+            <button class="chat-toggle" id="chat-toggle">
+                💬 Advisor
+            </button>
+            <div class="chat-window" id="chat-window">
+                <div class="chat-header">
+                    <h4>AI Wealth Assistant</h4>
+                    <button id="close-chat">×</button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot">Hello! Ask me about stocks, bonds, or portfolio strategy.</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Type your question...">
+                    <button id="chat-send">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
